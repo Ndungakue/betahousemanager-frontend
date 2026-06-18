@@ -1,0 +1,106 @@
+.props-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+.props-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 240px;
+}
+.props-search .input-icon { position: absolute; left: 12px; pointer-events: none; color: var(--text-muted); }
+.props-search .form-input { padding-left: 36px; flex: 1; }
+.props-filters {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.props-filters .form-select,
+.props-filters .form-input { max-width: 160px; }
+
+/* Grid */
+.props-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-5);
+}
+.props-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-5);
+}
+.prop-card-skeleton {
+  background: var(--bg-card);
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* Property Card */
+.prop-card {
+  background: var(--bg-card);
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+}
+.prop-card:hover {
+  border-color: rgba(255,255,255,0.12);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+.prop-card__img {
+  position: relative;
+  height: 200px;
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+.prop-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.prop-card:hover .prop-card__img img { transform: scale(1.04); }
+.prop-card__img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+}
+.prop-card__status-badge {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+.prop-card__body { padding: var(--space-4); flex: 1; display: flex; flex-direction: column; gap: var(--space-2); }
+.prop-card__title { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.prop-card__location { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-secondary); }
+.prop-card__meta { display: flex; align-items: center; gap: var(--space-3); font-size: 12px; color: var(--text-secondary); }
+.prop-card__meta span { display: flex; align-items: center; gap: 4px; }
+.prop-card__footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--bg-border);
+}
+.prop-card__rent { display: flex; align-items: baseline; gap: 4px; }
+.prop-card__rent-value { font-size: 17px; font-weight: 700; color: var(--primary-400); }
+.prop-card__rent-label { font-size: 11px; color: var(--text-muted); }
+
+@media (max-width: 768px) {
+  .props-search { min-width: 100%; }
+  .props-filters { width: 100%; }
+  .props-filters .form-select,
+  .props-filters .form-input { max-width: 100%; flex: 1; }
+  .props-grid,
+  .props-skeleton-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .props-grid,
+  .props-skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+}
